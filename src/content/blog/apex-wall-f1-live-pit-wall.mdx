@@ -1,0 +1,70 @@
+---
+title: "Apex Wall: Building a Real-Time F1 Pit Wall & Live-Stream Companion Without Paid APIs"
+date: "2026-12-04"
+excerpt: "How I built Apex Wall—an open-source Formula 1 pit wall, 2D telemetry track map, and broadcast-synced live-stream companion powered by F1's SignalR Core WebSocket feed, OpenF1 replays, and Jolpica standings."
+tags: ["Formula 1", "Telemetry", "Vite", "React", "TypeScript", "SignalR", "OpenF1", "Open Source"]
+---
+
+Watching a Formula 1 race alongside live timing is one of the best ways to follow strategy, undercut windows, and midfield battles—until you hit two immediate roadblocks:
+
+1. **Live telemetry APIs are gated or rate-limited**: Free REST endpoints like OpenF1's community tier restrict live ongoing sessions behind a paid sponsor tier and cap unauthenticated polling at `30 requests/minute`.
+2. **Telemetry spoils your video stream**: Real-time timing feeds arrive 15–35 seconds *before* TV, F1TV, or streaming broadcasts—meaning you see an overtake or Safety Car on your timing tower half a minute before it happens on screen.
+
+That is why I built **[Apex Wall](https://github.com/agnelfranciso/apex-wall)**: a zero-config, localhost-ready motorsport pit wall and live-stream companion built with **Vite, React 19, and TypeScript**.
+
+![Apex Wall Logo](/images/blog/apex-wall/apex-wall-logo.png)
+
+---
+
+## Cracking Real-Time Data: F1 SignalR Core Relay
+
+While investigating how open-source telemetry tools connect to Formula 1's live feed, I found that F1 migrated away from its legacy `/signalr` endpoint (which now returns `401 Unauthorized`) to **ASP.NET Core SignalR** at `https://livetiming.formula1.com/signalrcore`.
+
+Instead of relying on a separate external server or paid API key, **Apex Wall** embeds a lightweight SignalR Core relay (`server/f1LiveRelay.ts`) directly inside Vite's `dev` and `preview` servers:
+
+- Connects over WebSockets (`@microsoft/signalr`) and subscribes to `SessionInfo`, `DriverList`, `TimingData`, `TimingAppData`, `TrackStatus`, `WeatherData`, `LapCount`, `RaceControlMessages`, `TeamRadio`, `CarData.z`, and `Position.z`.
+- Decompresses F1's base64 + `zlib` binary telemetry frames in memory and serves the live state at `/api/live-timing` with **zero CORS issues and zero REST rate limits**.
+- Automatically switches from the **Paddock Hub** standby view into the **Live Pit Wall** the moment a Practice, Qualifying, Sprint, or Race session goes live (`SessionStatus === "Started"`).
+
+---
+
+## Designing a True Live-Stream Companion
+
+Inspired by tools like MultiViewer, I built **Apex Wall** around the realities of watching a live broadcast:
+
+### 1. Precision Stream Sync (`0s` – `120s`)
+A **130-second rolling snapshot ring buffer** lets you delay the live telemetry feed in **`-5s` / `-1s` / `+1s` / `+5s`** increments (or via the `[` and `]` keyboard shortcuts) so your timing tower, track map, and team radio stay locked to your TV or stream to the exact second—persisted automatically in `localStorage`.
+
+### 2. Compact Side-by-Side Mode & Battle Alerts
+- **`COMPACT` Layout**: Collapses the Pit Wall to a 2-column **Timing Tower + 2D Track Map** view designed to sit cleanly beside a video player or on a tablet over your local network.
+- **Battle & Flag Awareness**: Drivers within `<1.0s` Overtake range glow green in the timing tower, while Yellow, VSC, Safety Car, and Red flags illuminate the top header border so you catch incidents in peripheral vision.
+- **Spoiler-Free Mode**: Hides last-race podium results in the Paddock Hub until you click to reveal.
+
+---
+
+## Smooth 2D Track Map, 2026 Regulations & Auto Radio
+
+To keep the pit wall fluid and accurate for the **2026 Formula 1 season**:
+
+- **Catmull-Rom Cubic Spline Car Movement**: Instead of 4Hz position jumps, car coordinates run through 4-point Catmull-Rom interpolation and velocity dead-reckoning at 20Hz, rendering directional team-colored chevrons, `SECTORS` coloring, `Ctrl + Scroll` / pinch zoom, and **`FOCUS` Driver Tracking Mode** with a proximity radar.
+- **Pit Lane Monitor**: Tracks `IN PIT` status and pit-stop durations across both live SignalR `InPit` flags and OpenF1 `/pit` + speed telemetry.
+- **2026 Active Aero & Overtake Mode**: Replaces legacy `DRS` indicators with **Active Aero (`STRAIGHT` / `CORNER`)** and **Overtake Mode (`OVERTAKE` `<1.0s` electrical boost)** for 2026+ sessions, while preserving `DRS` for historical 2024–2025 replays.
+- **Paddock Hub & 25-Circuit Dossier**: When no session is live, **Apex Wall** shows dual live countdowns (Next Session + Grand Prix Lights Out), 2026 Driver & Constructor Standings via Jolpica, a 25-circuit technical dossier, and a rate-limited **OpenF1 Replay Archive** for Races, Sprints, Qualifying, and FP1/FP2/FP3.
+- **Auto Team Radio**: Queues and plays team radio audio clips sequentially as they occur (`AUTO RADIO`).
+
+---
+
+## Run It Yourself in One Click
+
+**Apex Wall** requires no API keys or `.env` configuration—just Node.js 20+:
+
+```bash
+git clone https://github.com/agnelfranciso/apex-wall.git
+cd apex-wall
+npm install
+npm start
+```
+
+Or double-click `start-pitwall.bat` on Windows (`start-pitwall.sh` on macOS/Linux) to auto-create a Desktop shortcut and open `http://localhost:5173/`.
+
+- **GitHub Repository**: [github.com/agnelfranciso/apex-wall](https://github.com/agnelfranciso/apex-wall)
