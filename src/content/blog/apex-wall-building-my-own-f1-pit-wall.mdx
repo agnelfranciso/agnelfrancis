@@ -1,0 +1,190 @@
+---
+title: "Apex Wall: Building My Own Formula 1 Pit Wall"
+date: "2026-12-04"
+excerpt: "How I built Apex Wall, a real-time Formula 1 telemetry dashboard and stream companion to bring the experience of an F1 pit wall alongside my live race broadcasts."
+tags: ["Formula 1", "React", "TypeScript", "Web Development", "OpenF1"]
+---
+
+# Building My Own Formula 1 Pit Wall
+
+If you're an F1 fan, you probably know the feeling. You're watching a race, something interesting happens on track, and suddenly you want to know more.
+
+What's the gap between two drivers? Who is gaining time? What are their current speeds? Is someone preparing an overtake? What's happening in the pit lane?
+
+The television broadcast gives us an incredible view of the race, but there's so much more data happening behind the scenes.
+
+I wanted a way to explore that information while watching the actual race. Instead of searching for another existing dashboard, I decided to build my own solution.
+
+That's how **Apex Wall** came to life.
+
+## What is Apex Wall?
+
+Apex Wall is a real-time Formula 1 telemetry dashboard and stream companion.
+
+The idea is simple: keep the official F1 broadcast or livestream on one screen and use Apex Wall alongside it to follow the race through live timing, telemetry, track positions, driver information, and race-control updates.
+
+It isn't designed to replace the broadcast or become another place to watch F1. It's meant to complement the experience by making more race information accessible in one place.
+
+I built it primarily for my own race-watching experience, but I hope other Formula 1 enthusiasts find it useful too.
+
+## The Technology Behind It
+
+I wanted to build something that could handle live data while remaining relatively lightweight.
+
+Here's the technology stack:
+
+- **Frontend:** React 19
+- **Language:** TypeScript
+- **Build Tool:** Vite
+- **Live Telemetry:** Formula 1 SignalR Core
+- **Historical Data:** OpenF1 API
+- **Standings and Calendar:** Jolpica/Ergast
+
+One of the most interesting parts of the project was connecting directly to Formula 1's live timing infrastructure through SignalR Core.
+
+This provides access to data streams such as car telemetry, track positions, timing information, weather, track status, race-control messages, and team radio.
+
+For historical sessions and other information, I integrated OpenF1 and Jolpica/Ergast.
+
+## More Than Just a Timing Tower
+
+I didn't want Apex Wall to be just another table showing driver positions. I wanted it to feel like a compact pit wall.
+
+Here are some of its main features.
+
+### 1. Live Timing Tower
+
+<|-- placeholder --|>
+
+The timing tower provides a live overview of the session, including driver positions and timing information.
+
+It helps me follow the order of the field without constantly relying on the broadcast graphics.
+
+### 2. Interactive 2D Track Map
+
+One of the features I particularly enjoyed building was the 2D circuit map.
+
+It displays the cars moving around the circuit, with directional indicators, sector colours, zooming, and panning.
+
+The map uses Catmull-Rom spline interpolation and velocity-based dead reckoning to estimate car movement between position updates.
+
+There's also a focus-driver mode that lets me concentrate on a particular driver's position on track.
+
+### 3. Driver Telemetry
+
+Apex Wall provides additional information about individual drivers, including:
+
+- Speed
+- Gear
+- Throttle input
+- Brake input
+- Tyre compound
+- Team and driver information
+
+Driver hover cards make it easier to access this information without leaving the main dashboard.
+
+### 4. Overtake Battles and Race Alerts
+
+Following battles across the field is one of the most exciting parts of Formula 1.
+
+Apex Wall highlights drivers running within one second of each other, making potential battles easier to spot.
+
+It also provides alerts for important race conditions, including:
+
+- Yellow flags
+- Virtual Safety Car
+- Safety Car
+- Red flags
+
+### 5. Pit Lane Monitor
+
+The pit lane monitor provides information about pit stops and stop durations.
+
+It adds another layer of context when following strategy changes and battles between teams.
+
+### 6. Team Radio
+
+Team radio is an important part of the Formula 1 experience.
+
+Apex Wall includes sequential team radio playback, making it easier to follow radio messages as they arrive.
+
+### 7. Stream Synchronisation
+
+This is one of the features I built specifically around how I watch Formula 1.
+
+Live timing and a television broadcast don't always line up perfectly. Even a small delay can make it difficult to follow events without accidentally seeing information before it appears on the stream.
+
+To address this, Apex Wall includes a stream synchronisation system with a rolling 130-second snapshot buffer.
+
+I can adjust the telemetry delay using controls ranging from -5 to +5 seconds, with finer adjustments available.
+
+The selected offset is saved locally, so I don't have to configure it again every time I open the dashboard.
+
+### 8. Compact Mode
+
+I also wanted Apex Wall to work alongside a live video stream without taking up too much screen space.
+
+Compact mode focuses on two essential components:
+
+- Timing Tower
+- 2D Track Map
+
+This makes it practical to keep the dashboard open beside a livestream or on a second device.
+
+### 9. Paddock Hub
+
+Beyond live sessions, Apex Wall includes a Paddock Hub with additional Formula 1 information.
+
+It brings together:
+
+- Upcoming Grand Prix and session countdowns
+- Local session schedules
+- Information about 25 circuits
+- Driver and constructor standings
+- Historical session replays
+
+There's also a spoiler-free mode that hides previous podium information until the user chooses to reveal it.
+
+## Supporting the 2026 Regulations
+
+Another interesting addition is support for 2026-specific information.
+
+Apex Wall includes visual indicators for Active Aero modes, distinguishing between STRAIGHT and CORNER configurations, alongside Overtake Mode information.
+
+For historical sessions from 2024 and 2025, the dashboard also supports DRS-related information.
+
+## The Challenges Behind the Project
+
+Building Apex Wall wasn't simply about putting different APIs together.
+
+Working with live telemetry means dealing with continuously changing data, different update frequencies, and the challenge of presenting information in a way that remains understandable during a fast-moving race.
+
+The track map was another interesting challenge. Displaying cars accurately between incoming position updates required interpolation and movement estimation rather than simply placing markers at their latest known coordinates.
+
+Stream synchronisation also required a different approach. I wanted users to be able to adjust the timing of the data without making the dashboard unnecessarily complicated.
+
+These were some of the parts that made the project particularly interesting to work on.
+
+## Built for the Way I Watch Formula 1
+
+There are already plenty of Formula 1 websites and dashboards available.
+
+I didn't set out to create something that would replace them all. I wanted to build something that solved a problem I personally experienced while watching races.
+
+Apex Wall brings the information I care about into one place, allowing me to explore the race beyond what is shown on television.
+
+It's a personal project, built out of curiosity and a love for Formula 1. But if it makes another fan's race weekend a little more interesting, that's even better.
+
+## Try Apex Wall
+
+Apex Wall is available on GitHub.
+
+**Explore the project:** https://github.com/agnelfranciso/apex-wall
+
+You can run it locally with Node.js 20 or later:
+
+```bash
+git clone https://github.com/agnelfranciso/apex-wall.git
+cd apex-wall
+npm install
+npm start
