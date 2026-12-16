@@ -35,6 +35,62 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
+    id: "timetable-ios27",
+    category: "Android · iOS UI",
+    title: "Timetable · iOS 27",
+    description: "Open-source Android timetable app built with Flutter and iOS 27 Liquid Glass UI, featuring live class countdowns, college bus mode, academic allocator, and Neon live cloud sync.",
+    image: "/images/projects/timetable-ios27/today-live.png",
+    bgClass: "bg-blue",
+    tags: ["Flutter", "Liquid Glass", "Neon PostgreSQL", "Android"],
+    size: "large",
+    isMobileApp: true,
+    badge: "New",
+    links: [
+      {
+        url: "https://github.com/agnelfranciso/timetable-ios27/releases/tag/v2.2.0",
+        label: "Download APK (v2.2.0)",
+        type: "download",
+        fileName: "Timetable-iOS27.apk",
+        fileSize: "51.3 MB"
+      },
+      {
+        url: "https://github.com/agnelfranciso/timetable-ios27",
+        label: "View Source Code",
+        type: "github"
+      }
+    ],
+    screenshots: [
+      "/images/projects/timetable-ios27/today-live.png",
+      "/images/projects/timetable-ios27/today.png",
+      "/images/projects/timetable-ios27/week.png",
+      "/images/projects/timetable-ios27/subjects.png",
+      "/images/projects/timetable-ios27/subject-popup.png",
+      "/images/projects/timetable-ios27/settings.png",
+      "/images/projects/timetable-ios27/bus-config.png",
+      "/images/projects/timetable-ios27/onboard-1.png",
+      "/images/projects/timetable-ios27/onboard-2.png",
+      "/images/projects/timetable-ios27/onboard-3.png",
+      "/images/projects/timetable-ios27/onboard-4.png"
+    ],
+
+    role: "Sole Developer",
+    timeline: "December 2026",
+    focus: "iOS 27 Liquid Glass on Android & Live Neon Sync",
+    tech: "Flutter, Dart, liquid_glass_widgets (iOS 27), SF Pro, Neon PostgreSQL, flutter_local_notifications",
+
+    overview: "Timetable · iOS 27 is an open-source Android companion app built for Jyothi Engineering College (B.Tech CSE – Cyber Security) students. It combines a real-time schedule & commute engine with authentic Apple iOS 27 Liquid Glass UI, bundled SF Pro typography, and live Neon PostgreSQL syncing for instant semester and APK updates.",
+    whyItExists: "Students often struggle to find reliable, up-to-date class timetable data without digging through PDFs. Built as a small, open-source solution for my class—so anyone can fork and customize their own timetable—and as a hands-on experiment bringing Apple's iOS 27 Liquid Glass design language to Android.",
+
+    keyHighlightsTitle: "Key Highlights",
+    keyHighlights: [
+      { title: "iOS 27 Liquid Glass UI", description: "Floating GlassAppBar, GlassTabBar.bottom with lifted lenses, GlassGroupedSection, GlassModalSheet, GlassDatePicker time wheel, and SF Pro typography." },
+      { title: "Smart Live Engine & Bus Mode", description: "Real-time countdowns for lectures, unbroken labs, tutorial (T) & PBL (R) hours, Friday 80m lunch, and customizable college bus commute windows." },
+      { title: "Academic Allocator & Class Alerts", description: "Customize PE-1 electives, Mon/Thu lab batches, Honor/Minor subjects, and weekly pre-class Android notifications." },
+      { title: "Neon Live Cloud Sync", description: "Zero-server read-only Neon PostgreSQL sync pushes live timetable changes, next-semester schedules, and in-app APK update prompts." }
+    ]
+  },
+
+  {
     id: "gridwiser",
     category: "Web App · Productivity",
     title: "GridWiser",
