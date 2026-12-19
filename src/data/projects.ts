@@ -91,6 +91,48 @@ export const projectsData: Project[] = [
   },
 
   {
+    id: "lokal",
+    category: "Android · Party Games",
+    title: "LOKAL",
+    description: "A free, open-source Android party-game collection with pass-and-play sessions, social deduction, and private or public LAN rooms.",
+    image: "/images/projects/lokal/home.png",
+    bgClass: "bg-purple",
+    tags: ["Flutter", "Dart", "Android", "LAN Multiplayer", "Open Source"],
+    size: "large",
+    isMobileApp: true,
+    badge: "v1.0.1",
+    links: [
+      { url: "https://github.com/agnelfranciso/LOKAL", label: "View Source Code", type: "github" },
+      { url: "https://github.com/agnelfranciso/LOKAL/releases/tag/v1.0.1", label: "GitHub Release · unsigned APKs", type: "live" }
+    ],
+    screenshots: [
+      "/images/projects/lokal/home.png",
+      "/images/projects/lokal/werewolf-details.png",
+      "/images/projects/lokal/pass-and-play-setup.png"
+    ],
+    role: "Creator & Developer",
+    timeline: "December 2026",
+    focus: "Social Deduction, Party Games & Offline LAN Multiplayer",
+    status: "Active · v1.0.1",
+    tech: "Flutter, Dart, Android, Local Network (LAN)",
+
+    overview: "LOKAL is a free, ad-free Android app with 32 party, social-deduction, game-night, and date-night titles. Friends can pass one phone around or connect multiple devices over the same Wi-Fi network, with game rules and player information built into the app.",
+    whyItExists: "In-person game nights often mean juggling separate rule pages, apps, and room setup. LOKAL brings the games and local multiplayer controls together without requiring online game servers or accounts.",
+    challenge: "Keep one-phone play easy to start while supporting multiplayer rooms without depending on an online game service.",
+    solution: "Built a Flutter app with pass-and-play flows, built-in game guides, and public or private rooms hosted over local Wi-Fi. Main and Lite Android variants are available.",
+    impactDesc: "Released under the MIT License. The v1.0.1 GitHub release includes Main and Lite APKs for three Android ABIs; the APKs are unsigned and need signing before normal installation.",
+
+    keyHighlightsTitle: "Key Features",
+    keyHighlights: [
+      { title: "32 Party Games", description: "A built-in catalog spanning social deduction, party and group games, game-night classics, and date-night conversation games." },
+      { title: "Pass & Play", description: "Use one phone and pass it between players for supported games." },
+      { title: "Offline LAN Rooms", description: "Host public or private game rooms for devices connected to the same Wi-Fi network." },
+      { title: "Rules at a Glance", description: "Each game includes its player range, estimated duration, supported play modes, and how-to-play guidance." },
+      { title: "Open Source", description: "Free and ad-free, with source code released under the MIT License." }
+    ]
+  },
+
+  {
     id: "gridwiser",
     category: "Web App · Productivity",
     title: "GridWiser",
