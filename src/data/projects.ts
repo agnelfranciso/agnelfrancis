@@ -100,10 +100,10 @@ export const projectsData: Project[] = [
     tags: ["Flutter", "Dart", "Android", "LAN Multiplayer", "Open Source"],
     size: "large",
     isMobileApp: true,
-    badge: "v1.0.2",
+    badge: "v1.0.3",
     links: [
       { url: "https://github.com/agnelfranciso/LOKAL", label: "View Source Code", type: "github" },
-      { url: "https://github.com/agnelfranciso/LOKAL/releases/tag/v1.0.2", label: "GitHub Release · debug-signed APKs", type: "live" }
+      { url: "https://github.com/agnelfranciso/LOKAL/releases/tag/v1.0.3", label: "GitHub Release · debug-signed APKs", type: "live" }
     ],
     screenshots: [
       "/images/projects/lokal/home.png",
@@ -113,14 +113,14 @@ export const projectsData: Project[] = [
     role: "Creator & Developer",
     timeline: "December 2026",
     focus: "Social Deduction, Party Games & Offline LAN Multiplayer",
-    status: "Active · v1.0.2",
+    status: "Active · v1.0.3",
     tech: "Flutter, Dart, Android, Local Network (LAN)",
 
     overview: "LOKAL is a free, ad-free Android app with 32 party, social-deduction, game-night, and date-night titles. Friends can pass one phone around or connect multiple devices over the same Wi-Fi network, with game rules and player information built into the app.",
     whyItExists: "In-person game nights often mean juggling separate rule pages, apps, and room setup. LOKAL brings the games and local multiplayer controls together without requiring online game servers or accounts.",
     challenge: "Keep one-phone play easy to start while supporting multiplayer rooms without depending on an online game service.",
     solution: "Built a Flutter app with pass-and-play flows, built-in game guides, and public or private rooms hosted over local Wi-Fi. Main and Lite Android variants are available.",
-    impactDesc: "Released under the MIT License. The v1.0.2 GitHub release includes debug-signed, installable Main and Lite APKs for three Android ABIs. These are test builds, not production-optimized releases.",
+    impactDesc: "Released under the MIT License. The v1.0.3 GitHub release includes debug-signed, installable Main and Lite APKs for three Android ABIs. These are test builds, not production-optimized releases.",
 
     keyHighlightsTitle: "Key Features",
     keyHighlights: [
