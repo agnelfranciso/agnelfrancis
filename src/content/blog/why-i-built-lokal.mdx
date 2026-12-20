@@ -1,0 +1,78 @@
+---
+title: "Why I Built LOKAL: Party Games Without the Friction or the Data Trail"
+date: "2026-12-20"
+excerpt: "People skip party games because of sign-ups and ads. And in those games, we say things without thinking, including things we'd never post. LOKAL keeps all of it on your Wi-Fi."
+tags: ["Open Source", "Flutter", "Games", "Privacy", "Community"]
+---
+
+# The Game Never Starts
+
+Picture a normal evening with friends. Someone says, "Let's play something." One person pulls out a phone, finds a party game, and starts setting it up for everyone.
+
+Then the friction begins. Download the app. Create an account. Allow notifications. Watch an ad. Hit a paywall on the exact game you wanted. Wait while everyone else installs it too.
+
+Here's what I noticed: **most people don't push through that.** Half the group gives up before the first round, or never installs it at all. The ones who stay are annoyed, and the energy that made someone suggest a game is gone. A party game should take thirty seconds to start, not ten minutes.
+
+That's why I built **LOKAL**.
+
+## What We Type in Party Games
+
+There's a second problem that bothers me even more, and it's about how we behave in these games.
+
+Nobody thinks carefully in a party game. That's the whole point. You're laughing with friends, the timer is running, and you type the first thing that comes to mind. Your answers, your opinions, your jokes, who you'd pick, who you'd vote out, your most embarrassing story. In a "who wrote that" game or a "never have I ever," people say things they'd never post publicly, and sometimes things that are genuinely sensitive: relationships, habits, personal details, names of people who aren't even in the room.
+
+In the moment, nobody cares what they type, because it feels like it's staying in the room.
+
+But with an app that sends everything to a server, does it? You generally can't tell. Your answers might be stored, processed, analyzed, or shared with other companies. You're relying on a privacy policy almost nobody reads, for a game where people are being their most unguarded.
+
+I don't think a night of party games should leave a data trail of the silly, private, and personal things you said while having fun.
+
+## What LOKAL Does Differently
+
+**No accounts, no sign-up.** Open the app, pick a game, play.
+
+**No ads and no paywall.** Every game is available from the first launch.
+
+**What you type stays between your phones.** One phone hosts the room and everyone else joins with a code. The game data travels across your local Wi-Fi, not through a company's server.
+
+**You don't need internet.** It works at a hostel, on a trip with a weak signal, or in a room where mobile data is slow.
+
+**Open source, so you don't have to take my word for it.** The code is public. If you want to know exactly what happens to what you type, you can read it. If you don't like something, you can change it. That's a stronger promise than any privacy policy.
+
+## How It Works
+
+LOKAL is built with **Flutter**. For multiplayer, the host phone runs a small WebSocket server and announces its room over the local network, so other phones can find it. The host holds the game state, and each player is only sent what they're supposed to see. That matters for games with hidden information, like social deduction.
+
+You can also bring your own content. A built-in **JSON import** lets you add custom word lists and questions without touching any code.
+
+## It's Also Built in the Open
+
+I'm a full-stack developer and a computer science student, and LOKAL is a portfolio project for me. But the bigger reason it's open is simple: one developer can only come up with so many games. If anyone can read the code, fork it, and add their own ideas, the project can grow far beyond what I could do alone.
+
+LOKAL started with ideas from party games I enjoyed, and I'm now building its own identity, with new games and community-written content.
+
+## Where It's Going
+
+- **More games, shaped by the community.** Anyone can suggest an idea, and the ones people like best get built.
+- **Content packs.** Word lists, questions, and prompts that anyone can write and share, including in other languages.
+- **Plugins.** A format that lets people publish simple games for others to add.
+- **Optional self-hosted online play.** A tool people can run themselves for friends who aren't in the same room. I won't run a public server, and local Wi-Fi stays the default.
+- **A trustworthy release.** The goal is signed builds you can verify, with F-Droid as the target.
+
+LOKAL is still early. There's security hardening and polish still to do, and I'd rather work on it openly than pretend it's finished.
+
+## How You Can Help
+
+You don't need to be a developer.
+
+- **Try it** and tell me what's fun and what isn't.
+- **Suggest a game idea** on GitHub.
+- **Write a content pack** of questions or prompts.
+- **Translate it** into your language.
+- **Contribute code** if you'd like to build a game.
+
+Everything is on GitHub: https://github.com/agnelfranciso/LOKAL
+
+## The Point
+
+Game night should start fast, cost nothing, and stay between the people in the room. What you say while laughing with friends shouldn't end up on someone else's server. That's all LOKAL is trying to be.
