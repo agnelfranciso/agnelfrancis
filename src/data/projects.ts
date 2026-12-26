@@ -35,51 +35,6 @@ export interface Project {
 
 export const projectsData: Project[] = [
   {
-    id: "krollion",
-    category: "Web · AI Game",
-    title: "Krollion",
-    description: "Free, unlimited deep-sea obscurity trivia game inspired by Krillion—powered by keyless Puter.js, 11 Cloud AI providers, or Localhost LLMs with 48+ curated topics.",
-    image: "/images/projects/krollion/landing.png",
-    logo: "/images/projects/krollion/logo.svg",
-    bgClass: "bg-blue",
-    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Puter.js", "Multi-AI"],
-    size: "large",
-    badge: "New",
-    liveLink: "https://krollion.vercel.app",
-    links: [
-      {
-        url: "https://krollion.vercel.app",
-        label: "Play Live",
-        type: "live"
-      },
-      {
-        url: "https://github.com/agnelfranciso/krollion",
-        label: "View Source Code",
-        type: "github"
-      }
-    ],
-    screenshots: [
-      "/images/projects/krollion/landing.png"
-    ],
-
-    role: "Sole Developer",
-    timeline: "December 2026",
-    focus: "Unlimited AI Trivia, Multi-Provider Engine & Retro Pixel Ocean UI",
-    tech: "React 19, TypeScript, Vite 6, Tailwind CSS v4, Puter.js, Web Audio API, Gemini / OpenAI / Anthropic / Ollama REST",
-
-    overview: "Krollion is an unlimited, ad-free deep-sea obscurity trivia game inspired by Krillion. Players answer 7 broad, open-ended prompts (25 seconds each)—obvious answers float near the surface while rare, valid answers sink deeper down to the -7,000m Hadal Trench.",
-    whyItExists: "Built by a student as a 100% free and unlimited alternative to daily-locked trivia games, running completely client-side with zero backend or paywalls and supporting any AI provider the user chooses.",
-
-    keyHighlightsTitle: "Key Highlights",
-    keyHighlights: [
-      { title: "Universal 15-Provider AI Engine", description: "Works out of the box with keyless Puter.js, or connects to 11 Cloud AIs (Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek, Mistral, xAI, Together, Fireworks, Cerebras) and Localhost LLMs (Ollama, LM Studio, Custom URL) with automatic fallback." },
-      { title: "48+ Topics Browser & Custom Themes", description: "Explore 48 curated packs across 8 categories or type any custom topic, with broad multi-angle prompt generation and pre-generated 'One in a Krollion' trivia gems." },
-      { title: "Retro Pixel Ocean & Descent Animations", description: "CRT scanlines, animated waterline and boat, bubble-trail descent through 6 dashed rarity thresholds, 8-bit Web Audio synth, and 9 unlockable pixel Dive Buddies." },
-      { title: "Mobile-First & Privacy-First", description: "Responsive 100dvh layout with visualViewport keyboard adaptation, colorblind & low-power modes, and 100% localStorage persistence." }
-    ]
-  },
-
-  {
     id: "timetable-ios27",
     category: "Android · iOS UI",
     title: "Timetable · iOS 27",
@@ -497,6 +452,50 @@ export const projectsData: Project[] = [
       { title: "Live Indoor Waypoint Radar", description: "Live corridor radar telemetry showing courier assignment, transit waypoints, and the 4-digit collection PIN." },
       { title: "Campus CravePass Subscriptions", description: "Essential (₹49/mo) and Pro (₹99/mo) plans with 12:00 PM priority slot reservation and free doorstep drops." },
       { title: "Evaluator Demo Lab", description: "Built-in presentation tool to warp simulated timetable clocks, trigger rush hours, and step through all 8 order lifecycle states." }
+    ]
+  },
+
+  {
+    id: "krollion",
+    category: "Web · AI Game",
+    title: "Krollion",
+    description: "Free, unlimited deep-sea obscurity trivia game inspired by Krillion—powered by keyless Puter.js, 11 Cloud AI providers, or Localhost LLMs with 48 curated topics.",
+    image: "/images/projects/krollion/landing.png",
+    logo: "/images/projects/krollion/logo.svg",
+    bgClass: "bg-blue",
+    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Puter.js", "Multi-AI"],
+    size: "normal",
+    liveLink: "https://krollion.vercel.app",
+    links: [
+      {
+        url: "https://krollion.vercel.app",
+        label: "Play Live",
+        type: "live"
+      },
+      {
+        url: "https://github.com/agnelfranciso/krollion",
+        label: "View Source Code",
+        type: "github"
+      }
+    ],
+    screenshots: [
+      "/images/projects/krollion/landing.png"
+    ],
+
+    role: "Sole Developer",
+    timeline: "December 2026",
+    focus: "Unlimited AI Trivia, Multi-Provider Engine & Retro Pixel Ocean UI",
+    tech: "React 19, TypeScript, Vite 6, Tailwind CSS v4, Puter.js, Web Audio API, Gemini / OpenAI / Anthropic / Ollama REST",
+
+    overview: "Krollion is an unlimited, ad-free deep-sea obscurity trivia game inspired by Krillion. Players answer 7 broad, open-ended prompts (25 seconds each)—obvious answers float near the surface while rare, valid answers sink deeper down to the -7,000m Hadal Trench.",
+    whyItExists: "Built by a student as a 100% free and unlimited alternative to daily-locked trivia games, running completely client-side with zero backend or paywalls and supporting any AI provider the user chooses.",
+
+    keyHighlightsTitle: "Key Highlights",
+    keyHighlights: [
+      { title: "Universal 15-Provider AI Engine", description: "Works out of the box with keyless Puter.js, or connects to 11 Cloud AIs (Gemini, OpenAI, Claude, Groq, OpenRouter, DeepSeek, Mistral, xAI, Together, Fireworks, Cerebras) and Localhost LLMs (Ollama, LM Studio, Custom URL) with automatic fallback." },
+      { title: "48 Topics Browser & Custom Themes", description: "Explore 48 curated packs across 8 categories or type any custom topic, with broad multi-angle prompt generation and pre-generated 'One in a Krollion' trivia gems." },
+      { title: "Retro Pixel Ocean & Descent Animations", description: "CRT scanlines, animated waterline and boat, bubble-trail descent through 6 dashed rarity thresholds, 8-bit Web Audio synth, and 9 unlockable pixel Dive Buddies." },
+      { title: "Mobile-First & Privacy-First", description: "Responsive 100dvh layout with visualViewport keyboard adaptation, colorblind & low-power modes, and 100% localStorage persistence." }
     ]
   },
 
